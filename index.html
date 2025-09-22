@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    <title> sorting visualizer</title>
+    <style>
+        #container{
+    height: 500px;
+    display: flex;
+    align-items: flex-end;
+   
+
+}
+body{
+    display:flex;
+    align-items:center;
+    flex-direction: column;
+    background-color: cyan;
+}
+
+h1{
+  color: rgb(252, 252, 252); 
+  text-align: center; 
+   font-style: oblique; 
+   background-color: rgb(65, 9, 72)
+  }
+
+  .bar{
+    width:35px;
+    background-color: rgb(4, 8, 118);
+    margin: 5px;
+}
+
+.button-design{
+    background-color: rgb(65, 9, 72);
+     font-size: larger;
+      color:rgb(251, 252, 252);
+      border-radius: 8px;
+}
+
+button:hover{
+    background-color: #00ffdd;
+}
+.bar-label {
+    color: white; /* Text color for values */
+  }
+
+  .bar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px;
+  }
+
+  button:hover {
+    background-color: #2980B9;
+  }
+    </style>
+    
+    </head>
+    <body>
+        <h1> SORTING VISUALIZER </h1>
+        <div id="container"></div>
+        <hr>
+        <div>
+            <button id="newArraybtn" onClick="new_array()"  class="button-design">New_Array</button>
+            <button onClick="sortBubble()" class="button-design" > Bubble Sort</button>
+            <button onClick="sortSelection()" class="button-design">Selection Sort</button>
+            <button onClick="sortInsertion()" class="button-design">Insertion Sort</button>
+        </div>
+      
+        <script>
+            const n = 20;
+const array = [];
+new_array();
+
+function new_array() {
+  for (let i = 0; i < n; i++) {
+    array[i] = Math.random();
+  }
+  showbar();
+}
+
+function sortBubble() {
+  const c = [...array];
+  const s = bubblesort(c);
+  animateSort(s);
+}
+
+function sortSelection() {
+  const d = [...array];
+  const l = selectionSort(d);
+  animateSort(l);
+}
+
+function sortInsertion() {
+  const e = [...array];
+  const m = insertionSort(e);
+  animateSort(m);
+}
+
+function animateSort(s) {
+  if (s.length == 0) {
+    showbar();
+    return;
+  }
+  const [i, j] = s.shift();
+  [array[i], array[j]] = [array[j], array[i]];
+  showbar([i, j]);
+  setTimeout(function () {
+    animateSort(s);
+  }, 700);
+}
+
+function bubblesort(array) {
+  const s = [];
+  do {
+    var swap = false;
+    for (let i = 1; i < array.length; i++) {
+      if (array[i - 1] > array[i]) {
+        swap = true;
+        s.push([i - 1, i]);
+        [array[i - 1], array[i]] = [array[i], array[i - 1]];
+      }
+    }
+  } while (swap);
+  return s;
+}
+
+function selectionSort(array) {
+  const l = [];
+  for (let i = 0; i < array.length; i++) {
+    let lowest = i;
+    for (let j = i + 1; j < array.length; j++) {
+      if (array[j] < array[lowest]) {
+        lowest = j;
+      }
+    }
+    if (lowest !== i) {
+      l.push([i, lowest]);
+      [array[i], array[lowest]] = [array[lowest], array[i]];
+    }
+  }
+  return l;
+}
+
+function insertionSort(array) {
+  const s = [];
+  for (let i = 1; i < array.length; i++) {
+    let current = array[i];
+    let j = i - 1;
+    while (j >= 0 && array[j] > current) {
+      array[j + 1] = array[j];
+      j--;
+      s.push([j + 1, j + 2]);
+    }
+    array[j + 1] = current;
+  }
+  return s;
+}
+
+function showbar(k) {
+  const container = document.getElementById("container");
+  container.innerHTML = "";
+  for (let i = 0; i < array.length; i++) {
+    const bar = document.createElement("div");
+    bar.style.height = array[i] * 100 + "%";
+    bar.classList.add("bar");
+
+    const label = document.createElement("span");
+    label.textContent = array[i].toFixed(2); // Adjust decimal places as needed
+    label.classList.add("bar-label");
+    bar.appendChild(label);
+
+    if (k && k.includes(i)) {
+      bar.style.backgroundColor = "red";
+    }
+    container.appendChild(bar);
+  }
+}
+        </script>
+    </body>
+
+</html>
